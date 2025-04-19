@@ -1,4 +1,5 @@
 const term = @import("terminal.zig");
+const gdt = @import("gdt.zig");
 
 // Boot headers values
 const ALIGN = 1 << 0;
