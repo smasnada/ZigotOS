@@ -26,10 +26,12 @@ pub fn build(b: *std.Build) void {
     const out_elf = "zig-out/bin/" ++ kernel_elf;
     const kernel = b.addExecutable(.{
         .name = kernel_elf,
-        .root_source_file = b.path("src/main.zig"),
-        .target = b.resolveTargetQuery(target_query),
-        .optimize = optimize,
-        .code_model = .kernel,
+        .root_module = b.createModule(.{
+            .root_source_file = b.path("src/main.zig"),
+            .target = b.resolveTargetQuery(target_query),
+            .optimize = optimize,
+            .code_model = .kernel,
+        }),
     });
 
     kernel.setLinkerScript(b.path("src/linker.ld"));
