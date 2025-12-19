@@ -18,7 +18,7 @@ export var multibootheader: MultiBootHeader align(4) linksection(".multiboot") =
 
 var stack: [16 * 1024]u8 align(16) linksection(".bss") = undefined;
 
-export fn _start() callconv(.Naked) noreturn {
+export fn _start() callconv(.naked) noreturn {
     asm volatile (
         \\ movl %[stack_top], %%esp
         \\ movl %%esp, %%ebp
@@ -29,7 +29,7 @@ export fn _start() callconv(.Naked) noreturn {
     );
 }
 
-fn kmain() callconv(.C) void {
+fn kmain() callconv(.c) void {
     term.init();
     term.puts("Hello Zig Kernel!");
     while (true) {}
